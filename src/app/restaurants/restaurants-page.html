@@ -1,0 +1,19 @@
+<h2>Restavracije</h2>
+
+<app-location-picker (locationSelected)="showNearby($event)" />
+
+@if (location(); as selected) {
+  <h3>V bližini</h3>
+  <p>
+    <label for="radius">Polmer</label>
+    <select #radiusSelect id="radius" (change)="changeRadius(radiusSelect.value)">
+      @for (option of radiusOptions; track option) {
+        <option [value]="option" [selected]="option === selectedRadius()">{{ option }} m</option>
+      }
+    </select>
+    <button type="button" (click)="showAll()">Pokaži vse restavracije</button>
+  </p>
+  <app-nearby-restaurants [location]="selected" [radius]="selectedRadius()" />
+} @else {
+  <app-restaurant-list [city]="city()" [page]="page()" />
+}
