@@ -11,6 +11,11 @@ export const routes: Routes = [
     title: 'Restavracije – BonRadar',
     loadComponent: () => import('./restaurants/restaurant-list').then((m) => m.RestaurantList),
   },
+  {
+    path: 'restaurants/:id',
+    title: 'Restavracija – BonRadar',
+    loadComponent: () => import('./restaurants/restaurant-detail').then((m) => m.RestaurantDetail),
+  },
   // ujame vse ostale naslove, zato mora biti zadnja
   {
     path: '**',
