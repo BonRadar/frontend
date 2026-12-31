@@ -47,7 +47,8 @@ describe('RestaurantList', () => {
     const { harness, request, page } = await open('/restaurants?city=Ljubljana&page=2');
 
     expect(page().textContent).toContain('Nalagam');
-    expect(request.request.params.get('city')).toBe('Ljubljana');
+    // mesto se pošlje z velikimi črkami, kot ga hrani zaledje
+    expect(request.request.params.get('city')).toBe('LJUBLJANA');
     expect(request.request.params.get('page')).toBe('2');
 
     request.flush(restaurants(2));

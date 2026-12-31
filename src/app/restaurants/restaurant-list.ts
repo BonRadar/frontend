@@ -35,7 +35,8 @@ export class RestaurantList {
 
   // zahteva se ponovno pošlje, ko se spremeni mesto ali stran
   protected readonly restaurants = httpResource<Restaurant[]>(() => {
-    const city = this.city();
+    // zaledje hrani mesta z velikimi črkami in primerja natančno, npr. LJUBLJANA
+    const city = this.city()?.toLocaleUpperCase('sl');
     return {
       url: `${API_BASE}/restaurants`,
       params: { page: this.pageNumber(), limit: PAGE_SIZE, ...(city ? { city } : {}) },
