@@ -9,7 +9,7 @@ export const routes: Routes = [
   {
     path: 'restaurants',
     title: 'Restavracije – BonRadar',
-    loadComponent: () => import('./restaurants/restaurant-list').then((m) => m.RestaurantList),
+    loadComponent: () => import('./restaurants/restaurants-page').then((m) => m.RestaurantsPage),
   },
   {
     path: 'restaurants/:id',
