@@ -1,0 +1,44 @@
+<fieldset>
+  <legend>Lokacija</legend>
+
+  <button type="button" [disabled]="locating()" (click)="useCurrentLocation()">
+    Uporabi mojo lokacijo
+  </button>
+  @if (locating()) {
+    <p role="status">Določam lokacijo …</p>
+  }
+  @if (locationError()) {
+    <p role="alert">{{ locationError() }}</p>
+  }
+
+  <!-- seznam pride iz config.json; če je prazen, ga ne pokažemo -->
+  @if (faculties().length) {
+    <p>
+      <label for="faculty">Fakulteta</label>
+      <select #faculty id="faculty" (change)="selectFaculty(faculty.value)">
+        <option value="">Izberi …</option>
+        @for (f of faculties(); track f.name) {
+          <option [value]="f.name">{{ f.name }}</option>
+        }
+      </select>
+    </p>
+  }
+
+  <form (submit)="submitCoordinates($event)" novalidate>
+    <label for="lat">Zemljepisna širina</label>
+    <input id="lat" type="number" step="any" [formField]="coordinatesForm.lat" />
+
+    <label for="lon">Zemljepisna dolžina</label>
+    <input id="lon" type="number" step="any" [formField]="coordinatesForm.lon" />
+
+    <button type="submit">Uporabi koordinate</button>
+
+    @for (field of [coordinatesForm.lat(), coordinatesForm.lon()]; track $index) {
+      @if (field.touched()) {
+        @for (error of field.errors(); track $index) {
+          <p role="alert">{{ error.message }}</p>
+        }
+      }
+    }
+  </form>
+</fieldset>

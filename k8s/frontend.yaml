@@ -6,7 +6,13 @@ metadata:
 data:
   config.json: |
     {
-      "faculties": []
+      "faculties": [
+        { "name": "Ekonomska fakulteta", "lat": 46.07416, "lon": 14.51696 },
+        { "name": "Fakulteta za elektrotehniko", "lat": 46.04463, "lon": 14.48933 },
+        { "name": "Fakulteta za gradbeništvo in geodezijo", "lat": 46.04577, "lon": 14.49495 },
+        { "name": "Fakulteta za računalništvo in informatiko", "lat": 46.04999, "lon": 14.46900 },
+        { "name": "Filozofska fakulteta", "lat": 46.04672, "lon": 14.50021 }
+      ]
     }
 ---
 apiVersion: apps/v1
