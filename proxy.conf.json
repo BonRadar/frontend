@@ -1,0 +1,4 @@
+{
+  "/v1/restaurants": { "target": "http://localhost:8081" },
+  "/v1/lunch-options": { "target": "http://localhost:8080" }
+}

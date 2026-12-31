@@ -1,3 +1,16 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+// Strani se naložijo šele, ko jih uporabnik odpre (lazy loading).
+const comingSoon = () => import('./shared/coming-soon').then((m) => m.ComingSoon);
+
+export const routes: Routes = [
+  { path: '', redirectTo: 'search', pathMatch: 'full' },
+  { path: 'search', title: 'Iskanje kosila – BonRadar', loadComponent: comingSoon },
+  { path: 'restaurants', title: 'Restavracije – BonRadar', loadComponent: comingSoon },
+  // ujame vse ostale naslove, zato mora biti zadnja
+  {
+    path: '**',
+    title: 'Stran ni najdena – BonRadar',
+    loadComponent: () => import('./shared/not-found').then((m) => m.NotFound),
+  },
+];

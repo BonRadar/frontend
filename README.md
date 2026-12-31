@@ -2,11 +2,12 @@
 
 Spletni odjemalec sistema BonRadar (Angular 22). Študentu pokaže restavracije s študentsko prehrano in katere od njih lahko obišče v razpoložljivem času.
 
-Aplikacija zaenkrat vsebuje samo ogrodje: glavo in prazen prostor za strani.
+Aplikacija zaenkrat vsebuje osnovo: navigacijo, stran »ni najdena«, branje nastavitev in tipe API. Strani za iskanje in restavracije so še v pripravi.
 
 ## Predpogoji
 
 - Node.js 24 in npm 11.
+- Java (JDK) za generiranje tipov API.
 
 ## Namestitev
 
@@ -21,6 +22,28 @@ npm ci
 ```shell
 # zažene razvojni strežnik na http://localhost:4200 in ob spremembi kode osveži stran
 npm start
+```
+
+Razvojni strežnik posreduje klice API po [proxy.conf.json](proxy.conf.json), zato storitvi zaženi na teh vratih:
+
+| Storitev | Poti | Vrata |
+|---|---|---|
+| `koordinator` | `/v1/lunch-options` | 8080 |
+| `restavracije` | `/v1/restaurants` | 8081 |
+
+## Nastavitve
+
+[public/config.json](public/config.json) se prebere ob zagonu aplikacije. `faculties` je seznam izhodišč (`name`, `lat`, `lon`). V Kubernetesu datoteko prekrije ConfigMap iz [k8s/frontend.yaml](k8s/frontend.yaml).
+
+## Tipi API
+
+Posnetka pogodb sta v `contracts/`, iz njiju generirani tipi pa v `src/app/api/` (ne urejaj jih ročno).
+
+```shell
+# prekopira pogodbi iz sosednjih submodulov (deluje samo v korenskem repozitoriju)
+npm run contracts:update
+# ponovno generira tipe; CI preveri, da se ujemajo z gitom
+npm run generate:api
 ```
 
 ## Testi in gradnja

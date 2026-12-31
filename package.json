@@ -6,7 +6,11 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "contracts:update": "cp ../restavracije/api/src/main/resources/META-INF/openapi.yaml contracts/restavracije.yaml && cp ../koordinator/koordinator-api/src/main/resources/META-INF/openapi.yaml contracts/koordinator.yaml",
+    "generate:api": "npm run generate:restavracije && npm run generate:koordinator",
+    "generate:restavracije": "openapi-generator-cli generate -i contracts/restavracije.yaml -g typescript-angular -o src/app/api/restavracije --global-property models,modelDocs=false",
+    "generate:koordinator": "openapi-generator-cli generate -i contracts/koordinator.yaml -g typescript-angular -o src/app/api/koordinator --global-property models,modelDocs=false"
   },
   "private": true,
   "packageManager": "npm@11.21.3",
@@ -24,6 +28,7 @@
     "@angular/build": "^22.3.2",
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.0",
+    "@openapitools/openapi-generator-cli": "^2.45.0",
     "jsdom": "^31.0.0",
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",
