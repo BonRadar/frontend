@@ -1,6 +1,15 @@
 <!-- Glava, skupna vsem stranem. -->
 <header>
   <h1>BonRadar</h1>
+  <!-- ariaCurrentWhenActive bralnikom zaslona pove, na kateri strani smo -->
+  <nav aria-label="Glavna navigacija">
+    <a routerLink="/search" routerLinkActive="active" ariaCurrentWhenActive="page"
+      >Iskanje kosila</a
+    >
+    <a routerLink="/restaurants" routerLinkActive="active" ariaCurrentWhenActive="page">
+      Restavracije
+    </a>
+  </nav>
 </header>
 
 <!-- Sem usmerjevalnik vstavi stran, ki ustreza trenutnemu URL-ju. -->

@@ -1,0 +1,11 @@
+/* navigacija v eni vrsti, na ozkem zaslonu se prelomi */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* trenutna stran ni označena samo z barvo */
+.active {
+  font-weight: bold;
+}
