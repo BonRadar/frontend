@@ -2,7 +2,7 @@
 
 Spletni odjemalec sistema BonRadar (Angular 22). Študentu pokaže restavracije s študentsko prehrano in katere od njih lahko obišče v razpoložljivem času.
 
-Aplikacija zaenkrat vsebuje osnovo: navigacijo, stran »ni najdena«, branje nastavitev in tipe API. Strani za iskanje in restavracije so še v pripravi.
+Aplikacija zaenkrat vsebuje osnovo: navigacijo, stran »ni najdena«, branje nastavitev in tipe API. Stran `/restaurants` prikaže seznam restavracij s filtrom po mestu; iskanje kosila je še v pripravi.
 
 ## Predpogoji
 

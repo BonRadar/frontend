@@ -1,0 +1,32 @@
+<h2>Restavracije</h2>
+
+<form (submit)="search($event)">
+  <label for="city">Mesto</label>
+  <input id="city" type="text" [formField]="filterForm.city" />
+  <button type="submit">Filtriraj</button>
+</form>
+
+<!-- štiri stanja: podatki, prazno, napaka, nalaganje -->
+@if (restaurants.hasValue()) {
+  <ul>
+    @for (restaurant of restaurants.value(); track restaurant.id) {
+      <li><app-restaurant-card [restaurant]="restaurant" /></li>
+    } @empty {
+      <li>Ni restavracij za prikaz.</li>
+    }
+  </ul>
+
+  <nav aria-label="Strani seznama">
+    <button type="button" [disabled]="pageNumber() === 1" (click)="goToPage(pageNumber() - 1)">
+      Nazaj
+    </button>
+    <span>Stran {{ pageNumber() }}</span>
+    <button type="button" [disabled]="!hasNext()" (click)="goToPage(pageNumber() + 1)">
+      Naprej
+    </button>
+  </nav>
+} @else if (restaurants.error()) {
+  <p role="alert">{{ errorMessage() }}</p>
+} @else {
+  <p role="status">Nalagam …</p>
+}
