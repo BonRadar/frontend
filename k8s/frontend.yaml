@@ -1,0 +1,58 @@
+# Nastavitve, ki jih aplikacija prebere ob zagonu (vidne so vsem, zato brez skrivnosti).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: frontend-config
+data:
+  config.json: |
+    {
+      "faculties": []
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: frontend}
+  template:
+    metadata:
+      labels: {app: frontend}
+    spec:
+      containers:
+        - name: frontend
+          image: frontend:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          resources:
+            requests: {memory: 64Mi, cpu: 50m}
+            limits: {memory: 64Mi}
+          # readiness: ali pod že lahko sprejema zahteve
+          readinessProbe:
+            httpGet: {path: /index.html, port: 8080}
+            periodSeconds: 5
+          # liveness: če nginx ne odgovarja, ga Kubernetes ponovno zažene
+          livenessProbe:
+            httpGet: {path: /index.html, port: 8080}
+            periodSeconds: 10
+          # config.json iz ConfigMap prekrije tistega iz slike
+          volumeMounts:
+            - name: config
+              mountPath: /usr/share/nginx/html/config.json
+              subPath: config.json
+      volumes:
+        - name: config
+          configMap:
+            name: frontend-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+spec:
+  selector: {app: frontend}
+  ports:
+    - port: 8080
